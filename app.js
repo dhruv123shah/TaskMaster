@@ -43,7 +43,6 @@ async function initDatabase() {
     `);
 
     saveDatabase();
-    console.log('Database initialized! ✅');
     
     // Initial load after database is ready
     loadTasks();
@@ -164,7 +163,6 @@ function createTask(title, description, dueDate, priority, subtasks) {
     });
 
     saveDatabase();
-    console.log('Task created with ID:', taskId);
 }
 
 function updateTask(taskId, title, description, dueDate, priority, subtasks) {
@@ -180,7 +178,6 @@ function updateTask(taskId, title, description, dueDate, priority, subtasks) {
     });
 
     saveDatabase();
-    console.log('Task updated:', taskId);
 }
 
 function loadTasks() {
@@ -403,4 +400,3 @@ window.deleteTask = deleteTask;
 // Initialize on load
 initDatabase();
 
-console.log('TaskMaster App Loading... ');
