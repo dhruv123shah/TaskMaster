@@ -176,3 +176,7 @@ This is a personal learning project, but suggestions and feedback are welcome. F
 ---
 
 Built as a learning journey into desktop application development.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
