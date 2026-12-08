@@ -1,182 +1,61 @@
-# TaskMaster - Personal Task Management Application
+# TaskMaster: A Simple Desktop To-Do App
 
-A modern, feature-rich desktop application designed to help users organize their daily tasks efficiently. Built with Electron and JavaScript, TaskMaster provides an intuitive interface for managing complex task hierarchies with subtasks, deadlines, and priority levels.
+![Electron](https://img.shields.io/badge/Electron-28-47848F?style=flat-square&logo=electron&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![SQLite](https://img.shields.io/badge/SQLite_(sql.js)-07405E?style=flat-square&logo=sqlite&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-brightgreen?style=flat-square)
 
-## Project Overview
+TaskMaster is a to-do app that runs on your computer like a normal program, not in a browser. Your tasks are saved in a small database file on your own machine, so it works without internet and nothing is sent anywhere.
 
-TaskMaster was developed as a personal productivity tool to address the challenge of managing multiple tasks with varying complexities. The application demonstrates practical implementation of desktop software development principles, database management, and user interface design.
+I built it to learn how desktop apps work: how Electron turns HTML, CSS and JavaScript into a desktop window, and how to store data with SQL.
 
-## Key Features
+## What you can do
 
-### Task Management
-- **Create and Organize Tasks**: Add tasks with titles, descriptions, and detailed information
-- **Subtask System**: Break down complex tasks into manageable subtasks with individual completion tracking
-- **Priority Levels**: Categorize tasks as High, Medium, or Low priority with visual indicators
-- **Due Date Tracking**: Set and monitor deadlines for timely task completion
+- **Add tasks** with a title, notes, a due date and a priority (high, medium or low)
+- **Break big tasks into subtasks** and tick them off one by one
+- **Switch views**: all tasks, today, this week or this month
+- **Search** tasks as you type
+- **See your progress**: total, completed and pending counts at a glance
+- **Edit, complete or delete** any task with one click
 
-### Viewing and Filtering
-- **Multiple View Modes**: 
-  - All Tasks: Complete overview of your task list
-  - Today: Focus on immediate priorities
-  - This Week: Plan your week ahead
-  - This Month: Long-term planning perspective
-- **Real-time Search**: Quickly find tasks by title or description
-- **Smart Filtering**: Automatically organize tasks by completion status and due dates
+Everything is saved automatically to `tasks.db` next to the app.
 
-### Progress Tracking
-- **Live Statistics Dashboard**: 
-  - Total tasks counter
-  - Completed tasks tracker
-  - Pending tasks overview
-- **Visual Progress Indicators**: Color-coded priority levels and completion status
-- **Subtask Progress**: Track completion percentage for tasks with subtasks
+## How it works
 
-### User Experience
-- **Modern, Dark-Themed UI**: Professional appearance with easy-on-the-eyes design
-- **Responsive Design**: Smooth interactions and intuitive navigation
-- **Persistent Data Storage**: All tasks saved locally in an embedded database
-- **Quick Actions**: One-click task completion, editing, and deletion
+| File | Job |
+|---|---|
+| `main.js` | Starts Electron and opens the app window |
+| `index.html` / `styles.css` | The layout and the dark theme |
+| `app.js` | All the app logic: creating, editing, filtering and saving tasks |
 
-## Technical Stack
+`app.js` uses **sql.js**, a version of SQLite that runs in JavaScript. It keeps two tables, `tasks` and `subtasks`, and writes the database to `tasks.db` after every change. Unlike the native `sqlite3` package, sql.js needs no extra build tools, so `npm install` works the same on Windows, macOS and Linux.
 
-### Frontend
-- **HTML5**: Semantic markup for application structure
-- **CSS3**: Modern styling with gradients, transitions, and responsive design
-- **JavaScript (ES6+)**: Core application logic and interactivity
+## Run it yourself
 
-### Backend & Database
-- **Electron**: Cross-platform desktop application framework
-- **Node.js**: JavaScript runtime environment
-- **sql.js**: Lightweight SQLite implementation for embedded database
-- **File System (fs)**: Local data persistence
+You need [Node.js](https://nodejs.org/) (version 18 or newer).
 
-### Architecture
-- **Simple two-file setup**: `main.js` creates the desktop window; `app.js` holds the interface logic and reads/writes the database file
-- **Event-driven UI**: buttons, search and filters update the list straight away through event listeners
-- **Local SQLite database**: tasks are stored with sql.js in a file on your computer, so the app works with no internet
-
-## Installation & Setup
-
-### Prerequisites
-- Node.js (version 14.0 or higher)
-- npm (Node Package Manager)
-- Git (for cloning the repository)
-
-### Installation Steps
-
-1. **Clone the Repository**
 ```bash
-   git clone https://github.com/yourusername/TaskMaster.git
-   cd TaskMaster
+git clone https://github.com/dhruv123shah/TaskMaster.git
+cd TaskMaster
+npm install
+npm start
 ```
 
-2. **Install Dependencies**
-```bash
-   npm install
-```
+## What I learned
 
-3. **Run the Application**
-```bash
-   npm start
-```
+- How Electron apps are put together, and how a desktop window loads a web page
+- Designing small SQL tables and keeping them in sync with the screen
+- Handling user input and events in plain JavaScript, without a framework
+- Choosing a library that's easy for other people to install (sql.js over native sqlite3)
 
-### Building for Distribution
-To create a distributable package:
-```bash
-npm run build
-```
+## What I'd add next
 
-## Project Structure
-```
-TaskMaster/
-├── main.js              # Electron main process
-├── app.js               # Application logic and database operations
-├── index.html           # UI structure
-├── styles.css           # Styling and visual design
-├── package.json         # Project dependencies and scripts
-├── tasks.db             # SQLite database (auto-generated)
-└── README.md            # Project documentation
-```
-
-## Usage Guide
-
-### Creating a Task
-1. Click the "New Task" button in the sidebar
-2. Fill in the task details:
-   - **Title**: Enter a descriptive task name (required)
-   - **Description**: Add additional context or notes (optional)
-   - **Due Date**: Select a deadline from the date picker
-   - **Priority**: Choose High, Medium, or Low
-3. Add subtasks by clicking "Add Subtask" (optional)
-4. Click "Save Task" to create the task
-
-### Managing Tasks
-- **Complete**: Click the checkmark button to mark a task as complete
-- **Edit**: Click the edit button to modify task details
-- **Delete**: Click the delete button to remove a task
-- **Subtasks**: Check individual subtasks as you complete them
-
-### Organizing Your Workflow
-- Use the view filters to focus on relevant tasks
-- Utilize the search bar to quickly locate specific tasks
-- Monitor your statistics to track productivity
-
-## Learning Outcomes
-
-This project was developed as a hands-on learning experience to master:
-
-### Technical Skills
-- Desktop application development using Electron
-- Database design and SQL operations
-- Asynchronous JavaScript programming
-- DOM manipulation and event handling
-- File I/O operations
-
-### Software Engineering Principles
-- Project structure and organization
-- Version control with Git
-- Debugging and problem-solving
-- User interface design principles
-- Code documentation
-
-### Problem-Solving Experience
-- Handling native module compilation issues
-- Database initialization and migration
-- State management in JavaScript applications
-- Cross-platform compatibility considerations
-
-## Future Enhancements
-
-Potential features for future development:
-- Task categories and tags
-- Calendar integration
-- Recurring tasks
-- Task notes and attachments
-- Export functionality (PDF, CSV)
-- Cloud synchronization
-- Mobile companion app
-- Customizable themes
-- Keyboard shortcuts
-- Task templates
-
-## Known Issues
-
-None currently reported.
-
-## Contributing
-
-This is a personal learning project, but suggestions and feedback are welcome. Feel free to open an issue or submit a pull request.
-
-## Acknowledgments
-
-- Electron community for comprehensive documentation
-- Stack Overflow community for troubleshooting assistance
-- Open source contributors who make learning accessible
-
----
-
-Built as a learning journey into desktop application development.
+- Tags and categories
+- Repeating tasks
+- Reminders before a due date
+- Export to CSV
+- A packaged installer for Windows and macOS (for example with electron-builder)
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+[MIT](LICENSE)
