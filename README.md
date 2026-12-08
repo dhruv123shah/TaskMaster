@@ -51,9 +51,9 @@ TaskMaster was developed as a personal productivity tool to address the challeng
 - **File System (fs)**: Local data persistence
 
 ### Architecture
-- **MVC Pattern**: Separation of concerns between data, logic, and presentation
-- **Event-Driven Design**: Responsive user interface with event listeners
-- **Modular Code Structure**: Organized, maintainable codebase
+- **Simple two-file setup**: `main.js` creates the desktop window; `app.js` holds the interface logic and reads/writes the database file
+- **Event-driven UI**: buttons, search and filters update the list straight away through event listeners
+- **Local SQLite database**: tasks are stored with sql.js in a file on your computer, so the app works with no internet
 
 ## Installation & Setup
 
